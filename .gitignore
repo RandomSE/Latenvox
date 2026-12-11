@@ -1,0 +1,10 @@
+.venv
+__pycache__
+.pytest_cache
+.kodaelus/
+*.egg-info
+dist
+build
+checkpoints/
+data/
+recordings/

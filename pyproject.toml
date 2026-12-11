@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latenvox"
+version = "0.1.0"
+description = "Causal streaming audio passthrough at 16 kHz."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "sounddevice",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+train = [
+    "torch",
+]
+runtime = [
+    "onnxruntime",
+    "onnx",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "host_budget: timing lock measured on a developer machine, skipped in CI",
+]
